@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-arabic: "Reem Kufi", "Manrope", sans-serif;
+  --color-espresso: #2b1b14;
+  --color-cream: #f5ede0;
+  --color-clay: #c4673a;
+  --color-cedar: #6e3b23;
+  --color-saffron: #d9a441;
+  --color-teal: #1e5b58;
+  --color-sand: #e7dccb;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+}
+
+:root {
+  --bg: #f5ede0;
+  --surface: #fbf7f0;
+  --ink: #2b1b14;
+  --muted: #6b574b;
+  --line: rgb(43 27 20 / 0.12);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #160f0b;
+  --surface: #21160f;
+  --ink: #f5ede0;
+  --muted: #c2b09d;
+  --line: rgb(245 237 224 / 0.12);
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-bg font-sans text-ink antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: #c4673a;
+  color: #f5ede0;
+}
+
+:focus-visible {
+  outline: 2px solid #c4673a;
+  outline-offset: 3px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.stage:fullscreen {
+  border-radius: 0;
+  background: #000;
+}
+.scrubber {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+.scrubber::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #f5ede0;
+  box-shadow: 0 0 0 4px rgb(196 103 58 / 0.45);
+}
+.scrubber::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #f5ede0;
+}
+.scrubber:focus-visible {
+  outline: 2px solid #d9a441;
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+kbd {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8em;
+  padding: 0.1em 0.45em;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
